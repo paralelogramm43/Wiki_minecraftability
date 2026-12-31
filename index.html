@@ -1909,6 +1909,270 @@ details.pbs-tech summary:hover { color:#fff; }
   background: #0b1020;
 }
 
+  /* ===== DOPAMINE LORE: FACTIONS, DOSSIER, SECRET ARCHIVE, VS ARENA, TIMELINE ===== */
+  .lore-quick-actions {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 18px;
+  }
+  .lore-qa-btn {
+    display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px;
+    border-radius: 999px; border: 1px solid rgba(255,255,255,0.14);
+    background: rgba(14, 19, 34, 0.78); color: var(--ink-soft);
+    font-family: var(--font-body); font-size: 0.78rem; font-weight: 600;
+    cursor: pointer; transition: transform 0.2s var(--ease), border-color 0.2s, color 0.2s, background 0.2s;
+  }
+  .lore-qa-btn:hover {
+    transform: translateY(-1px); color: #fff;
+    border-color: color-mix(in srgb, var(--aura) 55%, rgba(255,255,255,0.2));
+    background: color-mix(in srgb, var(--aura) 14%, rgba(14, 19, 34, 0.92));
+  }
+  .lore-qa-btn.spark {
+    border-color: rgba(251, 191, 36, 0.45); color: #fde68a;
+    background: linear-gradient(120deg, rgba(251, 191, 36, 0.14), rgba(14, 19, 34, 0.9));
+  }
+  .lore-qa-btn.spark:hover { border-color: rgba(251, 191, 36, 0.85); color: #fff; }
+
+  .lore-panel-head {
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 14px;
+  }
+  .lore-panel-kicker {
+    font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--aura);
+  }
+  .lore-panel-title {
+    margin: 3px 0 0; font-family: var(--font-arcane); font-size: 1.28rem; color: #fff; letter-spacing: 0.02em;
+  }
+  .lore-panel-sub {
+    margin: 3px 0 0; font-size: 0.84rem; color: var(--ink-muted); max-width: 680px;
+  }
+
+  .factions-section { margin: 18px 0 22px; }
+  .factions-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(238px, 1fr)); gap: 12px;
+  }
+  .faction-card {
+    position: relative; overflow: hidden; border-radius: 16px; padding: 15px 16px;
+    background: linear-gradient(155deg, color-mix(in srgb, var(--fc) 13%, rgba(15, 20, 36, 0.9)), rgba(9, 12, 24, 0.92));
+    border: 1px solid color-mix(in srgb, var(--fc) 34%, rgba(255,255,255,0.08));
+    display: flex; flex-direction: column; gap: 9px;
+    transition: transform 0.25s var(--ease), border-color 0.25s, box-shadow 0.25s;
+  }
+  .faction-card:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--fc) 66%, rgba(255,255,255,0.16));
+    box-shadow: 0 12px 30px -14px color-mix(in srgb, var(--fc) 45%, transparent);
+  }
+  .faction-tag {
+    display: inline-flex; align-self: flex-start; align-items: center; gap: 5px;
+    font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.09em; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 999px;
+    color: color-mix(in srgb, var(--fc) 55%, #ffffff);
+    background: color-mix(in srgb, var(--fc) 18%, rgba(0,0,0,0.35));
+    border: 1px solid color-mix(in srgb, var(--fc) 40%, transparent);
+  }
+  .faction-card h4 { margin: 0; font-family: var(--font-arcane); font-size: 1.04rem; color: #fff; }
+  .faction-motto {
+    font-size: 0.80rem; font-style: italic; color: color-mix(in srgb, var(--fc) 35%, #e2e8f0); margin: 0;
+  }
+  .faction-desc { font-size: 0.79rem; color: var(--ink-soft); margin: 0; line-height: 1.48; flex: 1; }
+  .faction-members { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+
+  /* VS Duel Arena */
+  .duel-arena {
+    margin: 20px 0 24px; padding: 18px; border-radius: 18px;
+    background: linear-gradient(140deg, rgba(15, 21, 40, 0.92), rgba(9, 12, 22, 0.95));
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 18px 46px -22px rgba(0,0,0,0.75);
+  }
+  .duel-controls {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px;
+  }
+  .duel-select {
+    flex: 1 1 180px; min-width: 150px; padding: 9px 12px; border-radius: 10px;
+    background: rgba(7, 10, 20, 0.9); color: #fff;
+    border: 1px solid rgba(255,255,255,0.16); font-family: var(--font-body); font-size: 0.86rem; font-weight: 600;
+  }
+  .duel-select:focus { outline: none; border-color: var(--aura); }
+  .duel-stage {
+    display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: stretch;
+  }
+  .duel-fighter {
+    padding: 14px; border-radius: 14px; display: flex; flex-direction: column; gap: 10px;
+    background: linear-gradient(160deg, color-mix(in srgb, var(--dc) 16%, rgba(12, 16, 30, 0.92)), rgba(7, 10, 20, 0.95));
+    border: 1px solid color-mix(in srgb, var(--dc) 42%, rgba(255,255,255,0.08));
+  }
+  .duel-fighter-top { display: flex; gap: 11px; align-items: center; }
+  .duel-fighter-ava {
+    width: 58px; height: 58px; border-radius: 12px; object-fit: cover; flex-shrink: 0;
+    border: 2px solid color-mix(in srgb, var(--dc) 68%, #fff);
+    cursor: pointer; transition: transform 0.2s var(--ease);
+  }
+  .duel-fighter-ava:hover { transform: scale(1.06); }
+  .duel-fighter-name { font-family: var(--font-arcane); font-size: 1.05rem; color: #fff; font-weight: 700; cursor: pointer; }
+  .duel-fighter-meta { font-family: var(--font-mono); font-size: 0.65rem; color: color-mix(in srgb, var(--dc) 55%, #cbd5e1); text-transform: uppercase; letter-spacing: 0.06em; }
+  .duel-line {
+    padding: 10px 12px; border-radius: 10px; font-size: 0.85rem; line-height: 1.48; color: #f1f5f9;
+    background: rgba(5, 8, 16, 0.62); border-left: 3px solid var(--dc);
+    font-style: italic;
+  }
+  .duel-mid {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 0 4px;
+  }
+  .duel-vs-badge {
+    width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+    font-family: var(--font-arcane); font-size: 0.96rem; font-weight: 800; color: #fff;
+    background: radial-gradient(circle, rgba(251, 191, 36, 0.28), rgba(15, 23, 42, 0.95));
+    border: 1px solid rgba(251, 191, 36, 0.55);
+    box-shadow: 0 0 22px rgba(251, 191, 36, 0.22);
+  }
+  .duel-clash-bar {
+    margin-top: 12px; padding: 10px 14px; border-radius: 11px;
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09);
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    font-size: 0.80rem;
+  }
+  .duel-clash-tag {
+    font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--amber); font-weight: 600;
+  }
+  .duel-stake { color: var(--ink-soft); }
+  @media (max-width: 780px) {
+    .duel-stage { grid-template-columns: 1fr; }
+    .duel-mid { flex-direction: row; padding: 2px 0; }
+  }
+
+  /* Era Timeline */
+  .era-timeline {
+    margin: 20px 0 24px; padding: 18px; border-radius: 18px;
+    background: rgba(11, 15, 28, 0.84); border: 1px solid rgba(255,255,255,0.09);
+  }
+  .era-list {
+    position: relative; display: flex; flex-direction: column; gap: 12px; padding-left: 26px; margin-top: 14px;
+  }
+  .era-list::before {
+    content: ""; position: absolute; left: 8px; top: 6px; bottom: 6px; width: 2px;
+    background: linear-gradient(180deg, #f4c542, #ef4444, #818cf8, #22d3ee, #34d399);
+    opacity: 0.45; border-radius: 2px;
+  }
+  .era-item {
+    position: relative; padding: 11px 14px; border-radius: 12px;
+    background: rgba(16, 22, 40, 0.68);
+    border: 1px solid color-mix(in srgb, var(--ec) 28%, rgba(255,255,255,0.07));
+  }
+  .era-item::before {
+    content: ""; position: absolute; left: -23px; top: 16px; width: 12px; height: 12px; border-radius: 50%;
+    background: var(--ec); box-shadow: 0 0 12px var(--ec);
+    border: 2px solid #070912;
+  }
+  .era-item-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+  .era-num {
+    font-family: var(--font-mono); font-size: 0.64rem; text-transform: uppercase; letter-spacing: 0.09em;
+    color: var(--ec); padding: 2px 7px; border-radius: 999px;
+    background: color-mix(in srgb, var(--ec) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--ec) 34%, transparent);
+  }
+  .era-item h4 { margin: 0; font-size: 0.94rem; color: #fff; font-family: var(--font-display); }
+  .era-item p { margin: 0; font-size: 0.80rem; color: var(--ink-soft); line-height: 1.48; }
+
+  /* Hero Dossier inside view-kits */
+  .hero-dossier {
+    margin: 14px 0; padding: 16px; border-radius: 16px;
+    background: linear-gradient(155deg, color-mix(in srgb, var(--kc) 10%, rgba(12, 16, 30, 0.92)), rgba(7, 10, 20, 0.94));
+    border: 1px solid color-mix(in srgb, var(--kc) 32%, rgba(255,255,255,0.08));
+    display: flex; flex-direction: column; gap: 13px;
+  }
+  .hd-badges { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .hd-faction-pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+    font-size: 0.72rem; font-weight: 700; color: #fff;
+    background: color-mix(in srgb, var(--fc) 22%, rgba(10, 14, 26, 0.9));
+    border: 1px solid color-mix(in srgb, var(--fc) 55%, transparent);
+  }
+  .hd-codex-stamp {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 6px;
+    font-family: var(--font-mono); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    color: #fde68a; background: rgba(251, 191, 36, 0.10);
+    border: 1px dashed rgba(251, 191, 36, 0.45);
+  }
+  .hd-quote-box {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    padding: 12px 15px; border-radius: 12px;
+    background: rgba(4, 7, 15, 0.68); border-left: 4px solid var(--kc);
+  }
+  .hd-quote-text {
+    font-family: var(--font-arcane); font-size: 1.02rem; color: #fff; line-height: 1.45; margin: 0; flex: 1 1 260px;
+  }
+  .hd-beats {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+  }
+  @media (max-width: 820px) { .hd-beats { grid-template-columns: 1fr; } }
+  .hd-beat {
+    padding: 11px 12px; border-radius: 11px;
+    background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.08);
+  }
+  .hd-beat-lbl {
+    font-family: var(--font-mono); font-size: 0.64rem; text-transform: uppercase; letter-spacing: 0.09em;
+    color: color-mix(in srgb, var(--kc) 60%, #e2e8f0); margin-bottom: 5px; font-weight: 600;
+  }
+  .hd-beat p { margin: 0; font-size: 0.80rem; color: var(--ink-soft); line-height: 1.46; }
+
+  .hd-secret {
+    border-radius: 12px; padding: 11px 13px;
+    background: linear-gradient(120deg, rgba(251, 191, 36, 0.07), rgba(15, 19, 34, 0.72));
+    border: 1px dashed rgba(251, 191, 36, 0.42);
+    transition: border-color 0.25s, background 0.25s;
+  }
+  .hd-secret.open {
+    border-style: solid; border-color: rgba(251, 191, 36, 0.72);
+    background: linear-gradient(120deg, rgba(251, 191, 36, 0.14), rgba(14, 18, 32, 0.9));
+  }
+  .hd-secret-btn {
+    width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    background: none; border: 0; padding: 0; color: #fde68a; cursor: pointer; text-align: left;
+    font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.05em;
+  }
+  .hd-secret-body {
+    margin-top: 9px; padding-top: 9px; border-top: 1px solid rgba(251, 191, 36, 0.24);
+    font-size: 0.82rem; color: #f8fafc; line-height: 1.5; display: none;
+  }
+  .hd-secret.open .hd-secret-body { display: block; animation: fadeInDossier 0.28s var(--ease); }
+  @keyframes fadeInDossier { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .hd-dialogues { display: flex; flex-direction: column; gap: 8px; }
+  .hd-dlg-title {
+    font-family: var(--font-mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-muted);
+  }
+  .hd-dlg-card {
+    padding: 10px 12px; border-radius: 11px;
+    background: rgba(6, 9, 18, 0.62); border: 1px solid rgba(255,255,255,0.08);
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .hd-dlg-line {
+    display: flex; align-items: flex-start; gap: 8px; font-size: 0.80rem; line-height: 1.44;
+  }
+  .hd-dlg-who {
+    display: inline-flex; align-items: center; gap: 5px; font-weight: 700; white-space: nowrap;
+    color: var(--wc); cursor: pointer; font-size: 0.76rem; flex-shrink: 0;
+  }
+  .hd-dlg-who img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; border: 1px solid var(--wc); }
+  .hd-dlg-text { color: var(--ink-soft); font-style: italic; }
+
+  .lore-toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(16px);
+    z-index: 9999; padding: 10px 18px; border-radius: 999px;
+    background: rgba(12, 16, 30, 0.96); color: #fde68a;
+    border: 1px solid rgba(251, 191, 36, 0.55); box-shadow: 0 12px 32px rgba(0,0,0,0.55);
+    font-size: 0.82rem; font-weight: 600; opacity: 0; pointer-events: none;
+    transition: opacity 0.25s, transform 0.25s var(--ease);
+  }
+  .lore-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Random Archive Modal (reuses look of wiki) */
+  .secret-pop {
+    margin: 14px 0 0; padding: 14px 16px; border-radius: 14px;
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.12), rgba(14, 18, 34, 0.95));
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .secret-pop.hidden { display: none; }
 </style>
 </head>
 <body>
@@ -2810,21 +3074,29 @@ details.pbs-tech summary:hover { color:#fff; }
         <div class="banner-inline">
           <img data-art="hero_bg" alt="Книга Лора Интелкории">
           <div class="cap">
-            <span class="pill-badge" style="margin-bottom:8px;">Новая Летопись &bull; 8 Глав &bull; Тетрархия &bull; 17 Чемпионов &bull; 152 + 40 Формул</span>
+            <span class="pill-badge" style="margin-bottom:8px;">Новая Летопись &bull; 8 Глав &bull; 4 Фракции &bull; VS-Арена &bull; 17 Чемпионов</span>
             <h2>Книга Лора: Тетрархия &laquo;Интелкория&raquo;</h2>
-            <p style="margin:0;color:var(--ink-soft);max-width:740px;">Обновлённая хроника четырёх сильнейших Столпов мира &mdash; Сидероса, Агасьи, Абилиера и Кастера, &mdash; происхождения всех 13 чемпионов, истоков их способностей и девяти школ Ордена Котла.</p>
+            <p style="margin:0;color:var(--ink-soft);max-width:740px;">Фундаментальная сага о четырёх Столпах, фракциях, засекреченных протоколах Архива, живых VS-репликах всех 17 чемпионов и девяти школах Ордена Котла.</p>
           </div>
         </div>
 
         <div class="lore-mode-bar">
           <div class="lore-mode-switch" role="tablist" aria-label="Режим вкладки Лор">
             <button type="button" class="lore-mode-btn active" id="loreModeBook" onclick="setLoreMode('book')">&#128214; Книга лора</button>
-            <button type="button" class="lore-mode-btn" id="loreModeGraph" onclick="setLoreMode('graph')">&#128376; 3D-граф связей <span class="lore-mode-cnt">38 узлов</span></button>
+            <button type="button" class="lore-mode-btn" id="loreModeGraph" onclick="setLoreMode('graph')">&#128376; 3D-граф связей <span class="lore-mode-cnt">39 узлов</span></button>
           </div>
-          <div class="lore-mode-hint">Переключайтесь между хрониками и интерактивной 3D-картой в стиле Obsidian &mdash; от Раскола до каждого героя и зелья.</div>
+          <div class="lore-mode-hint">Выбирайте сторону, сталкивайте любых героев в VS-арене, открывайте секреты Архива и исследуйте 3D-карту.</div>
         </div>
 
         <div id="loreBookPane">
+          <div class="lore-quick-actions">
+            <button type="button" class="lore-qa-btn" onclick="jumpLoreChapter('lore-factions')">&#127988; Выбери сторону</button>
+            <button type="button" class="lore-qa-btn" onclick="jumpLoreChapter('lore-duel')">&#9876;&#65039; VS-Арена реплик</button>
+            <button type="button" class="lore-qa-btn" onclick="jumpLoreChapter('lore-timeline')">&#9203; Хроника Разломов</button>
+            <button type="button" class="lore-qa-btn" onclick="jumpLoreChapter('chap-1')">&#128220; 8 Глав</button>
+            <button type="button" class="lore-qa-btn spark" onclick="openRandomSecret()">&#128275; Случайный секрет Архива</button>
+          </div>
+          <div id="randomSecretBox" class="secret-pop hidden"></div>
           <div class="pillar-strip" aria-label="Тетрархия Четырёх Столпов">
             <button type="button" class="pillar-card" style="--pc:#ef4444" onclick="goView('kits');selectKit('sideros')">
       <img src="data:image/jpeg;base64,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" alt="Sideros">
@@ -2875,6 +3147,71 @@ details.pbs-tech summary:hover { color:#fff; }
 
           <div class="lore-chapters-stack">
             
+        <section class="factions-section" id="lore-factions" style="scroll-margin-top:24px;">
+          <div class="lore-panel-head">
+            <div>
+              <div class="lore-panel-kicker">Четыре лагеря арены</div>
+              <h3 class="lore-panel-title">Выбери свою сторону</h3>
+              <p class="lore-panel-sub">В Интелкории нет статистов: одни держат небо, другие взламывают правила, третьи охотятся на богов, а четвёртые просто пробили потолок.</p>
+            </div>
+          </div>
+          <div class="factions-grid" id="factionsGrid"></div>
+        </section>
+
+        <section class="duel-arena" id="lore-duel" style="scroll-margin-top:24px;">
+          <div class="lore-panel-head">
+            <div>
+              <div class="lore-panel-kicker">Интерактивные VS-диалоги &bull; Все 136 пар</div>
+              <h3 class="lore-panel-title">&#9876;&#65039; Арена Реплик: Столкни двух чемпионов</h3>
+              <p class="lore-panel-sub">Выберите любых двух бойцов и услышьте, что они бросят друг другу перед выходом на плиты &mdash; плюс ставку боя и конфликт фракций.</p>
+            </div>
+          </div>
+          <div class="duel-controls">
+            <select class="duel-select" id="duelHeroA" aria-label="Первый чемпион" onchange="renderDuelArena()"></select>
+            <button type="button" class="lore-qa-btn" onclick="swapDuelHeroes()" title="Поменять местами">&#8644;</button>
+            <select class="duel-select" id="duelHeroB" aria-label="Второй чемпион" onchange="renderDuelArena()"></select>
+            <button type="button" class="lore-qa-btn spark" onclick="randomizeDuel()">&#127922; Случайная дуэль</button>
+            <button type="button" class="lore-qa-btn" onclick="copyDuel()">&#128203; Скопировать</button>
+          </div>
+          <div id="duelStage"></div>
+        </section>
+
+        <section class="era-timeline" id="lore-timeline" style="scroll-margin-top:24px;">
+          <div class="lore-panel-head">
+            <div>
+              <div class="lore-panel-kicker">6 эпох саги</div>
+              <h3 class="lore-panel-title">&#9203; Хроника Разломов</h3>
+              <p class="lore-panel-sub">От времени до первого камня &mdash; до дня, когда само Время приняло плащ и маску ради старого друга.</p>
+            </div>
+          </div>
+          <div class="era-list">
+            <div class="era-item" style="--ec:#f4c542">
+              <div class="era-item-top"><span class="era-num">Эпоха 0 &bull; До Раскола</span><h4>Поле и Тишина Часов</h4></div>
+              <p>Задолго до Интелкории существуют Сидерос (будущая основа 4 физических взаимодействий) и Рубен (Само Время). Поскольку всякая сила течёт сквозь пространство-время, они становятся неразлучными братанами.</p>
+            </div>
+            <div class="era-item" style="--ec:#ef4444">
+              <div class="era-item-top"><span class="era-num">Эпоха I &bull; Раскол</span><h4>Рождение Тетрархии</h4></div>
+              <p>Десятки миров рвутся в пепел. Четверо — Сидерос, Агасья, Абилиер и Кастер — не сговариваясь берут на себя физику, ось равновесия, Кодекс и память, сковав ринг «Интелкория».</p>
+            </div>
+            <div class="era-item" style="--ec:#c084fc">
+              <div class="era-item-top"><span class="era-num">Эпоха II &bull; Первая Перезагрузка</span><h4>Сбежавший Синтез и Радиотрофная Корона</h4></div>
+              <p>Протон-протон цикл Токамака уходит в перегрузку: вырвавшийся остаток массы становится Барионом, а споры в Поясе Ван Аллена сжирают радиацию и объявляют себя Прионом. Фризер замыкает ледяной пакт.</p>
+            </div>
+            <div class="era-item" style="--ec:#818cf8">
+              <div class="era-item-top"><span class="era-num">Эпоха III &bull; Век Суда и Беглецов</span><h4>Война за Имена</h4></div>
+              <p>Агасья проклинает Барона, Даркер переплавляет цепи каземата в оружие, Авоиданс вырезает себя из Кодекса, а Гэмблер ставит на кон собственное имя в архиве Кастера.</p>
+            </div>
+            <div class="era-item" style="--ec:#22d3ee">
+              <div class="era-item-top"><span class="era-num">Эпоха IV &bull; Брешь в Ткани</span><h4>Пришельцы и Сбой Кода</h4></div>
+              <p>Зиппер рвёт координаты и роняет с неба Блича; из трещины Кодекса рождается Глитч. Следом падают Годжо и Юджи — и первое столкновение Доменов (и BSOD Глитча) доказывает, что даже Тетрархия уязвима.</p>
+            </div>
+            <div class="era-item" style="--ec:#34d399">
+              <div class="era-item-top"><span class="era-num">Эпоха V &bull; Настоящее</span><h4>Зов сквозь Разлом</h4></div>
+              <p>На краю арены раскрывается новый Разлом. Сидерос зовёт старого братана Рубена — и Само Время, коротко бросив «почему бы и нет», впервые за вечность входит в игру. Баланс мира больше не будет прежним.</p>
+            </div>
+          </div>
+        </section>
+
         <article class="lore-chapter" id="chap-1" style="--lc:#38bdf8">
           <div class="lore-chap-art">
             <img data-art="hero_bg" alt="Первоначало и Тетрархия Четырёх Столпов">
@@ -3575,7 +3912,7 @@ const KITS = [
     ],
     "note": "Саппорт-брузер с «Гневом небес» на 20 бл., синергией Проклятия (+30% урона) и автоматическим пробуждением от PvP-урона.",
     "title": "Столп Пустотного Пореза и Оси • Страж Равновесия",
-    "lore": "Вторым Столпом Тетрархии стоит Агасья — воплощённое равновесие между казнью и милосердием. Там, где Сидерос держит материю весом, Агасья проводит тончайшую линию, отделяющую «быть» от «перестать существовать». Его капюшон сшит из обрывков тишины между ударами, а под алой печатью за плечами не гаснет знак двойного приговора: карающая рука ломает строй словом «Уничтожь», «Прокляни», броском «Подбрось (Левитация)», вырывающим врагов из-под ног, и карой «Гнев небес»; другая — сшивает треснувшую душу командой «Подлечи», пока пассивный «Перебафф» укрепляет самого хранителя.\n\nАгасья редко вмешивается в мелкие ссоры, но все великие клятвы ринга скреплены его алой чертой. Именно он проклял Барона за попытку испить кровь Столпа, обрекая вампира на вечный неутолимый голод. Он же встретил сломанного Блича, упавшего из чужого неба, и научил его держать стойку перед пустотным ударом — прежде чем Кастер вернул катане память о сакуре. Когда радиотрофная чума Приона поползла по нижнему ярусу, Агасья первым выставил золотой заслон очищения, а позже даровал смертному Юджи уважение за отказ от лёгкой проклятой крови.\n\nИз оседающей после его исцелений светлой пыли Орден Котла варит целебные мази и эликсиры живой крови. Говорят, если однажды Агасья устанет сшивать разорванные души, Интелкория не сгорит — она молча разделится пополам по невидимому шву.",
+    "lore": "Вторым Столпом Тетрархии стоит Агасья — воплощённое равновесие между казнью и милосердием. Там, где Сидерос держит саму физику арены, Агасья проводит тончайшую линию, отделяющую «быть» от «перестать существовать». Его капюшон сшит из обрывков тишины между ударами, а под алой печатью за плечами не гаснет знак двойного приговора: карающая рука ломает строй словом «Уничтожь», «Прокляни», броском «Подбрось (Левитация)», вырывающим врагов из-под ног, и карой «Гнев небес»; другая — сшивает треснувшую душу командой «Подлечи», пока пассивный «Перебафф» укрепляет самого хранителя.\n\nАгасья редко вмешивается в мелкие ссоры, но все великие клятвы ринга скреплены его алой чертой. Именно он проклял Барона за попытку испить кровь Столпа, обрекая вампира на вечный неутолимый голод. Он же встретил сломанного Блича, упавшего из чужого неба, и научил его держать стойку перед пустотным ударом — прежде чем Кастер вернул катане память о сакуре. Когда радиотрофная чума Приона поползла по нижнему ярусу, Агасья первым выставил золотой заслон очищения, а позже даровал смертному Юджи уважение за отказ от лёгкой проклятой крови.\n\nИз оседающей после его исцелений светлой пыли Орден Котла варит целебные мази и эликсиры живой крови. Говорят, если однажды Агасья устанет сшивать разорванные души, Интелкория не сгорит — она молча разделится пополам по невидимому шву.",
     "connections": [
       [
         "baron",
@@ -5100,7 +5437,7 @@ const KITS = [
     ],
     "note": "4 активных слота + пассивка 5-го уровня: споры-зонинг, Мицелиевый захват, Грибной армагеддон (11–13 маг.) и авто-перерождение «Вторая жизнь».",
     "title": "Радиотрофный Грех • Хозяин Нижних Сводов",
-    "lore": "Прион не приходил из чужих миров и не подписывал договоров с Тетрархией. Когда-то Сидерос велел выжечь безымянный гнилостный гриб, прилипший к нижним сваям арены, и сбросил споры прямо в радиационный Пояс Ван Аллена. Пламя должно было оставить пепел — вместо этого оно породило чудовище: споры перестроились и научились питаться самой гамма-смертью.\n\nИз сырых трещин подземелья поднялся покрытый мхом и корой грибной страж под светящейся изумрудной шляпкой — воплощённая память о живой земле, сошедшей с ума от звёздного яда. «Грибная сила» копится в его корнях, «Выброс спор» заливает плиты токсичным облаком, «Мицелиевый захват» приковывает жертву, «Грибной армагеддон» поднимает взрывную рощу, а «Вторая жизнь» и «Высший Мицелий» отказываются умирать, пока жив хоть один росток.\n\nНад его сводами сомкнули кольцо два непримиримых щита: очищающее пламя Агасьи сверху и ледяная стена Фризера сбоку. Даже Барон боится, что споры испортят его хранилища крови. И лишь Орден Котла спускается вниз в масках из свинца: ни один боевой яд и ни одна «Бомба Буйного Цветения» не были бы созданы без изумрудной пыли Приона.",
+    "lore": "Прион не приходил из чужих миров и не подписывал договоров с Тетрархией. Когда-то Сидерос велел выжечь безымянный гнилостный гриб, прилипший к нижним сваям арены, и сбросил споры прямо в радиационный Пояс Ван Аллена. Пламя должно было оставить пепел — вместо этого оно породило чудовище: споры перестроились и научились питаться самой гамма-смертью.\n\nИз сырых трещин подземелья поднялся покрытый мхом и корой грибной страж под светящейся изумрудной шляпкой — воплощённая память о живой земле, сошедшей с ума от звёздного яда. «Грибная сила» копится в его корнях, «Выброс спор» заливает плиты токсичным облаком, «Мицелиевый захват» приковывает жертву, «Грибной армагеддон» поднимает взрывную рощу, а «Вторая жизнь» и «Высший Мицелий» отказываются умирать, пока жив хоть один росток.\n\nНад его сводами сомкнули кольцо два непримиримых щита: очищающее пламя Агасьи сверху и ледяная стена Фризера сбоку. Даже Барон боится, что споры испортят его хранилища крови. И лишь Орден Котла спускается вниз в масках из свинца: ни один боевой яд и ни одна «Бомба Буйного Цветения» не были бы созданы без изумрудной пыли Приона. Сам он не считает себя ошибкой — для Хозяина Нижних Сводов весь верхний ринг лишь будущий перегной.",
     "connections": [
       [
         "sideros",
@@ -5904,9 +6241,743 @@ function renderSkillCardHtml(s, color, iconKey) {
   `;
 }
 
+// ==================== DOPAMINE LORE: FACTIONS, DOSSIERS, SECRET ARCHIVE, VS ARENA ====================
+const LORE_FACTIONS = [
+  {
+    id: 'tetra',
+    name: 'Тетрархия и Пакт',
+    tag: 'Опора мира',
+    color: '#818cf8',
+    motto: '«Мы не правим ареной — мы не даём ей рассыпаться в пепел.»',
+    desc: 'Четверо Столпов, сковавших Интелкорию, Хранитель Мерзлоты на охлаждающем пакте и Само Время, заглянувшее на зов старого братана.',
+    members: ['sideros', 'agasya', 'abilier', 'caster', 'freezer', 'ruben']
+  },
+  {
+    id: 'outlaws',
+    name: 'Вне Правил',
+    tag: 'Сломали систему',
+    color: '#22d3ee',
+    motto: '«Если закон написан не для нас — мы напишем свой прямо поверх твоего экрана.»',
+    desc: 'Беглецы, взломщики и похитители возможностей. Вычеркнули себя из Кодекса, разорвали координаты и продали саму удачу — и не жалеют ни о чём.',
+    members: ['glitch', 'avoidance', 'zipper', 'gambler']
+  },
+  {
+    id: 'apex',
+    name: 'Хищники • Своя Лига',
+    tag: 'Плевать на короны',
+    color: '#e11d48',
+    motto: '«Боги придумали цепи, плазму и проклятия. Мы просто забрали это себе.»',
+    desc: 'Не побочные эффекты, а те, кто перерос своих создателей. Сбежавшая звезда, король нижних сводов, тюремный приговор в цепях и голод в бархате.',
+    members: ['baryon', 'prion', 'darker', 'baron']
+  },
+  {
+    id: 'limitbreak',
+    name: 'Пробившие Потолок',
+    tag: 'Дикий фактор',
+    color: '#fb7185',
+    motto: '«Нам всё равно, какой у тебя титул. Вставай на плиты и покажи предел.»',
+    desc: 'Пришельцы и мастера клинка из разорванных миров. В отличие от арены, они всё ещё растут — и с каждым боем ближе к тронам Тетрархии.',
+    members: ['gojo', 'yuji', 'bleach']
+  }
+];
+
+const LORE_DOSSIER = {
+  sideros: {
+    faction: 'tetra',
+    codex: 'ПРОТОКОЛ I • ОСНОВА ФИЗИКИ',
+    quote: '«Эта броня — не защита от ваших клинков. Это единственное, что не даёт моему ядру сжать вас в точку.»',
+    peak: 'Когда Резонанс бьёт 100%, над плитами встаёт Бипризма Френеля, а пять лучей Токамака плавят саму броню врага — и арена на секунду понимает, кто держит законы физики.',
+    price: 'Вечная температура звезды внутри груди: одна трещина экранирования — и вместо дуэли останется кратер.',
+    drive: 'Держать мир в равновесии, исправить старые сбои ядра — и хоть раз нормально подраться рядом с лучшим братаном Рубеном.',
+    secretCode: 'АРХИВ // 001-Δ',
+    secret: 'В ночь Первой Перезагрузки Токамака контур не «сорвался» случайно — Сидерос сам на 0.4 секунды приоткрыл створки ядра, чтобы сбросить критическую массу. Если бы он этого не сделал, Интелкория сжалась бы до размера песчинки. Рождение Бариона — цена спасения всех.',
+    vsTag: 'Я задаю саму физику этой арены. Проверь, выдержишь ли ты один цикл.'
+  },
+  agasya: {
+    faction: 'tetra',
+    codex: 'ПРОТОКОЛ II • ЧЕРТА БАЛАНСА',
+    quote: '«Я не судья и не палач. Я — тонкая черта, по обе стороны которой решается, останешься ли ты.»',
+    peak: 'На краю смерти вспыхивает алая ось Пробуждения: одним движением он выдёргивает врагов в небо и опускает кару небес, другим — сшивает союзника из пепла.',
+    price: 'Каждая чужая жизнь, которую он спас, оставляет шрам на собственной грани между милосердием и пустотой.',
+    drive: 'Не дать арене сгнить в бессмысленной жестокости — ни от яда снизу, ни от высокомерия наверху.',
+    secretCode: 'АРХИВ // 002-Ω',
+    secret: 'Под капюшоном Агасьи хранится не одна клятва, а две: вторая была вырезана за минуту до Раскола. Кастер отказывается читать её вслух — в записи сказано лишь: «Если однажды он перестанет лечить, не пытайтесь его остановить».',
+    vsTag: 'Ты стоишь ровно на моей черте. Один неверный шаг — и я выберу казнь.'
+  },
+  abilier: {
+    faction: 'tetra',
+    codex: 'ПРОТОКОЛ III • АРХИТЕКТОР КОДЕКСА',
+    quote: '«Свобода — это красиво. Жаль, что она не предусмотрена статьями арены.»',
+    peak: 'Его метка запирает чужой арсенал в гробовую тишину на целые секунды — противник жмёт кнопки, но Кодекс уже вынес приговор, и остаётся только смотреть.',
+    price: 'Лицо, память о доме и право на слабость: пока он носит хрустальную маску, он сам — главная клетка в собственной тюрьме.',
+    drive: 'Сохранить порядок любой ценой, даже если для этого придётся объявить войну пришельцам, багам и самому Времени.',
+    secretCode: 'АРХИВ // 003-Σ',
+    secret: 'В самом конце Кодекса есть вырванная страница с номером 0. На ней был записан единственный противник, которого Абилиер не смог запретить — и нет, это не Глитч. Подпись гласила: «Собственное отражение без маски».',
+    vsTag: 'Кодекс уже зачитал твою фамилию. Осталось только поставить печать.'
+  },
+  caster: {
+    faction: 'tetra',
+    codex: 'ПРОТОКОЛ IV • ХРАНИТЕЛЬ ПАМЯТИ',
+    quote: '«Вы дерётесь за один раунд. Я помню двенадцать версий этого ринга — и все они сгорели.»',
+    peak: 'Биполярные якоря и статуи перекрывают всю арену: враги теряются между двумя эхо эпох, пока старец спокойно диктует темп схватки, как шахматист на 10 ходов вперёд.',
+    price: 'Проклятие абсолютной памяти: он слышит голоса тех, кого даже Абилиер стёр из реальности.',
+    drive: 'Сохранить правду о прошлых мирах и тайно растить тех, кто переживёт следующий Раскол.',
+    secretCode: 'АРХИВ // 004-Ψ',
+    secret: 'Четыре горнила Ордена Котла описаны в открытых книгах. Пятое, спрятанное за фальшивой стеной, не варит зелья — в нём хранится слепок резервной Интелкории на случай, если Тетрархия однажды падёт.',
+    vsTag: 'Я уже видел этот бой. Тебе не понравится, как он заканчивается.'
+  },
+  ruben: {
+    faction: 'tetra',
+    codex: 'НЕ ЧИСЛИТСЯ • ВНЕ ЮРИСДИКЦИИ',
+    quote: '«Меня позвал старый братан. Я просто сказал: “ну хули нет?” — и вот я здесь.»',
+    peak: 'Одной «Остановкой Мгновения» мир падает вчетверо медленнее, пока Рубен спокойно крутит чужие ульты с ветками Алтаря из двух независимых зеркальных слотов.',
+    price: 'Скука вечности: когда видел начало и конец всех эпох, тяжело по-настоящему удивиться — поэтому каждое честное шоу на арене на вес золота.',
+    drive: 'Проверить, как держится Сидерос, коллекционировать лучшие приёмы со всего ростера и иногда бесить Абилиера чистой безнаказанностью.',
+    secretCode: 'АРХИВ // ∞-00',
+    secret: 'В отличие от остальных 16 чемпионов, Рубен никогда не рассказывает, что находится ЗА краем Разлома, откуда он вышел. В единственной сохранённой реплике Сидеросу он бросил: «Туда лучше не звать даже тебя. А пока — просто доиграем».',
+    vsTag: 'Погоди, не дёргайся — я просто скопирую твой лучший фокус и сделаю красивее.'
+  },
+  freezer: {
+    faction: 'tetra',
+    codex: 'ДОПУЩЕН ПО ПАКТУ • КРИО-КОНТУР',
+    quote: '«Я пожертвовал тёплой кровью своего фьорда, чтобы ваш ринг не сгорел. Не мешайте остужать железо.»',
+    peak: 'Ледяная статуя закрывает врагу выход и отрезает лечение намертво: в радиусе абсолютного нуля даже плазма и регенерация замолкают.',
+    price: 'Ненавидит каждую искру, которую приходится гасить: его народ давно стал статуей памяти, и холод — единственное, что он ещё чувствует.',
+    drive: 'Сдержать перегрев ядра Сидероса, остановить споры Приона и однажды вернуть долг вору, укравшему искру его льда.',
+    secretCode: 'АРХИВ // 009-❄',
+    secret: 'Королевский пакт с Кастером гласил: «Пока плиты не остынут, мы храним память о твоём фьорде». Фризер давно понял, что ядро Сидероса никогда не остынет окончательно — и всё равно остаётся, потому что это последний способ держать дом живым.',
+    vsTag: 'Дыши глубже. Следующий вдох будет немного острее льда.'
+  },
+  baryon: {
+    faction: 'apex',
+    codex: 'ОСОБО ОПАСЕН • КАТАСТРОФА ЯДРА',
+    quote: '«Я не ошибка твоего цикла, Сидерос. Я — то, что наконец вырвалось из твоих рамок.»',
+    peak: 'Инверсия горизонтов меняет правила боя на ходу: бежишь — сгораешь в Унру, стоишь — получаешь реверс; а потом Квазар схлопывает экран в чёрную сферу или Сверхновая вбивает всех в стену.',
+    price: 'Никогда не чувствовать покоя: половина его тянет мир внутрь, половина — вышвыривает наружу.',
+    drive: 'Доказать, что он самостоятельная звезда, а не осколок чужой печки — и найти того, кто выдержит его гравитацию без экрана.',
+    secretCode: 'АРХИВ // 005-★',
+    secret: 'Расчёт Ордена Котла показал: его «Углеродная детонация» — не конец цепочки. Если Барион однажды синхронизирует оба горизонта сразу на полной мощности, он запустит следующий цикл синтеза прямо посреди арены — и станет вторым Столпом... или чёрной точкой вместо неё.',
+    vsTag: 'Чёрная дыра или белая — выбирай, как именно твои законы сломаются.'
+  },
+  prion: {
+    faction: 'apex',
+    codex: 'БИО-УГРОЗА IV • КАРАНТИН',
+    quote: '«Вы пытались сжечь меня радиацией. Спасибо за ужин.»',
+    peak: 'Пока противник думает, что выиграл, вспыхивает «Вторая жизнь»: из-под его ног взмывает ядовитая роща, мицелий приковывает к земле, а всё лечение уходит в ноль.',
+    price: 'Он не помнит тихого леса до Пояса Ван Аллена — лишь бесконечный гул гамма-лучей и жажду прорасти выше.',
+    drive: 'Превратить нижние своды в тронный сад и показать верхним богам, что живая плоть упрямее любого железа.',
+    secretCode: 'АРХИВ // 013-☣',
+    secret: 'Анализ свинцовых проб Ордена Котла дал жуткий результат: споры Приона уже проросли в трещинах фундамента под ВСЕМИ 17 пьедесталами. Он просто ждёт, когда верхние сами ослабят друг друга.',
+    vsTag: 'Сверху ты король. Внизу — просто удобрение.'
+  },
+  darker: {
+    faction: 'apex',
+    codex: 'НАДЗОРНЫЙ ОСКОЛОК • НЕУСТОЙЧИВ',
+    quote: '«Он думает, что держит меня на цепи. А я просто ношу её как напоминание, кто тут следующий.»',
+    peak: 'Исчезает в «Завесе Тьмы», рвёт дистанцию «Теневым Шагом» и выплёвывает «Даркер-Бластер» прямо в спину — враг даже не успевает понять, из какого угла открылась пасть темницы.',
+    price: 'Сотни голосов старых узников в голове: стоит замолчать хоть на секунду, и они требуют крови.',
+    drive: 'Переплавить тюрьму в собственную корону и однажды снять хрустальную маску с того, кто сковал эти цепи.',
+    secretCode: 'АРХИВ // 008-⛓',
+    secret: 'С каждым пойманным беглецом одно звено на плечах Даркера меняет оттенок с железного на фиолетовый. По подсчётам Гэмблера, когда перекрасится последнее звено — оковы больше не будут слушаться Абилиера.',
+    vsTag: 'Темница не закрылась. Она просто вышла погулять.'
+  },
+  baron: {
+    faction: 'apex',
+    codex: 'ПРОКЛЯТ • ВЫСШИЙ ДОЛЖНИК',
+    quote: '«Голод — не проклятие, если научиться сдавать чужую кровь под проценты.»',
+    peak: 'Влетает в центр замеса под аурой увядания и анти-хила: чем сильнее его пытаются залить, тем наглее он выкачивает чужое здоровье и оставляет соперника сухим.',
+    price: 'Вечная жажда Агасьи: ни одно зелье и ни один смертный не утоляют её дольше, чем на миг.',
+    drive: 'Вернуть себе право на алую корону — и собрать столько расписок сильнейших, чтобы однажды выкупить отмену приговора.',
+    secretCode: 'АРХИВ // 004-✦',
+    secret: 'Среди десятков кровавых расписок в сейфе Барона лежит одна без подписи — только капля зелёного света. Ходят слухи, что это не долг Гэмблера, а древний вексель… на кровь самого Агасьи.',
+    vsTag: 'У меня отличное предложение: ты отдаёшь пульс сейчас, а я не добиваю сразу.'
+  },
+  glitch: {
+    faction: 'outlaws',
+    codex: 'ОШИБКА 0x00 • ВНЕ БЫТИЯ',
+    quote: '«Классные у вас Домены. Жаль, что они зависли на синем экране.»',
+    peak: 'Накапливает неотправленные пакеты, пропускает кадры врага мимо себя, откатывает чужое состояние — и посреди пафосного Domain Clash сносит обоих одним BSOD.',
+    price: 'Сам не уверен, существует ли он между тиками, или просто каждый раз заново собирает себя из битого кэша.',
+    drive: 'Понять, кто вообще написал Интелкорию — и доказать, что одна свободная ошибка опаснее целого Кодекса.',
+    secretCode: 'АРХИВ // ERR-0x7F',
+    secret: 'В логах арены зафиксировано: каждый раз, когда Рубен жмёт «Остановку Мгновения», Глитч единственный во всей Интелкории на 1 кадр успевает повернуться и посмотреть прямо в камеру наблюдателя.',
+    vsTag: 'Синхронизация потеряна. У тебя — прямо сейчас.'
+  },
+  avoidance: {
+    faction: 'outlaws',
+    codex: 'ВЫЧЕРКНУТ • РОЗЫСК КЛАССА S',
+    quote: '«Меня не поймали не потому, что я быстрый. А потому, что в их книгах меня уже нет.»',
+    peak: 'Два клинка ледяного пламени, копии, рвущие фокус, и Macropyre со станом на 3 секунды — он появляется из мёртвой зоны и оставляет лишь пять стаков Разрыва.',
+    price: 'Ни одного дома и ни одного свидетеля, который подтвердил бы, что его мир вообще существовал.',
+    drive: 'Перечеркнуть власть Абилиера над чужими судьбами — и прожить так громко, чтобы стирать имена стало невозможно.',
+    secretCode: 'АРХИВ // [УДАЛЕНО]',
+    secret: 'Имя родного мира Авоиданса не сгорело случайно: на вырванном клочке архива сохранился лишь штамп: «Утверждено дозорным». И почерк подозрительно совпадал с его собственным — до того дня, как он ушёл.',
+    vsTag: 'Не оборачивайся. Ты уже не в той строке реестра.'
+  },
+  zipper: {
+    faction: 'outlaws',
+    codex: 'НАРУШИТЕЛЬ ГРАНИЦ • ОПАСЕН',
+    quote: '«Ограничение скорости — это вежливый совет для тех, у кого нет молнии в груди.»',
+    peak: 'На 100% Статического заряда превращается в живую вспышку: сшивает 50 блоков пространства одной молнией, пока соперники ещё читают анимацию старта.',
+    price: 'Стоит ему остановиться на секунду — и ожоги ретранслятора напоминают, что смертное тело не рассчитано на скорость координат.',
+    drive: 'Найти границу, которую не успеет догнать ни один закон — и оставить на ней свой жёлтый росчерк.',
+    secretCode: 'АРХИВ // 017-⚡',
+    secret: 'Тот самый «неосторожный» разворот, что уронил Блича в Интелкорию, не был ошибкой навигации: датчики Зиппера за секунду до разрыва поймали сигнал бедствия с умирающего неба. Он просто не признаётся, что спас самурая.',
+    vsTag: 'Ты уже проиграл этот старт — просто твоя картинка ещё не догрузилась.'
+  },
+  gambler: {
+    faction: 'outlaws',
+    codex: 'КРОВНЫЙ ДОЛЖНИК • АФЕРИСТ',
+    quote: '«Не называй это удачей. Я просто купил секунду, которую твой Кодекс забыл сохранить.»',
+    peak: 'Пять карт ложатся на стол, скрытая серия тикает в тени — и в момент, когда враг уверен в победе, падает Джекпот и 40-секундная ульта переворачивает весь бой.',
+    price: 'Улыбка — единственная броня: проиграв Барону собственную судьбу, он больше не имеет права проигрывать по-настоящему.',
+    drive: 'Сорвать такой куш, чтобы выкупить обратно все свои долги — и посмотреть, как побледнеет сам Кредитор.',
+    secretCode: 'АРХИВ // 777-♠',
+    secret: 'Гэмблер говорит всем, что проиграл Барону «удачу». Правда страшнее: золотая гиря с весов Кастера на самом деле не даёт ему шанс — она фиксирует одну-единственную реальность из миллиона, где у него есть право на реванш.',
+    vsTag: 'Ставки закрыты, братец. Но сдачу я тебе точно не верну.'
+  },
+  gojo: {
+    faction: 'limitbreak',
+    codex: 'ИСКЛЮЧЕНИЕ • ВНЕ КАТЕГОРИИ',
+    quote: '«Не волнуйся. Между тобой и мной — бесконечность. Зато отсюда отлично видно, как ты стараешься.»',
+    peak: '«Бесконечность» гасит стрелы в сантиметре от лица, обратная техника сшивает раны, а «Необъятная Бездна» сцепляется в Domain Clash, от которого трещит сам Кодекс Абилиера.',
+    price: 'Полное одиночество на вершине: вокруг боги и монстры, но почти никто не дотягивается до его плеча.',
+    drive: 'Тренировать Юджи, дразнить Сидероса в спаррингах и найти бой, ради которого стоит снять повязку по-настоящему.',
+    secretCode: 'АРХИВ // ∞-01',
+    secret: 'В день, когда Абилиер хотел приговорить Годжо как «незаконную аномалию», его печать погасла впервые за три столетия. С тех пор в Кодексе напротив имени Годжо стоит лишь одна фраза: «Не провоцировать. Не пытаться измерить».',
+    vsTag: 'Давай честно: я могу даже не снимать повязку. Или всё-таки хочешь шоу?'
+  },
+  yuji: {
+    faction: 'limitbreak',
+    codex: 'СОСУД ВОЛИ • ПРИЗНАН ОСЬЮ',
+    quote: '«Кровь, печати, проклятия — плевать. Если нужно встать и ударить ещё раз, я просто встану.»',
+    peak: 'Входит в «Зону» с чистым ритмом кулаков, отказывается падать и раскрывает «Храм Злобы» прямо в лоб Бездне Годжо — а на краю смерти пробуждает «МОДУЛО».',
+    price: 'Постоянная борьба внутри собственной груди и тяжесть чужих ожиданий: ему нельзя стать чудовищем ради победы.',
+    drive: 'Доказать среди богов и машин, что упрямая человеческая воля бьёт сильнее любых контрактов с тьмой.',
+    secretCode: 'АРХИВ // 016-✦',
+    secret: 'Когда Юджи вылил чашу крови Барона на базальт, древние датчики Кастера зафиксировали редчайшее явление: впервые со дня Раскола сама плита арены задрожала НЕ от магии и НЕ от ядра — а от чистого человеческого пульса.',
+    vsTag: 'Никаких трюков. Выходи поближе — решим всё на кулаках.'
+  },
+  bleach: {
+    faction: 'limitbreak',
+    codex: 'ИЗГНАННИК • ДОПУЩЕН ОСЬЮ',
+    quote: '«Я потерял небо, но не потерял стойку. Успеешь ли ты моргнуть, когда зацветёт сакура?»',
+    peak: 'Шкала Банкая бьёт 100%, мир захлёбывается лепестками стали — и молниеносная серия разрезов оставляет за собой лишь кровотечение и тишину весны.',
+    price: 'Половина лица под костяной маской и память о мире, в который он, возможно, никогда не вернётся.',
+    drive: 'Овладеть пустотным ударом, наказать Глитча за подмену честной дуэли и найти дорогу через новый разрыв.',
+    secretCode: 'АРХИВ // 006-❀',
+    secret: 'В осколках катаны Блича Кастер спрятал не только «память тысячи вёсен». По краям лезвия выгравированы координаты той самой точки, где Зиппер вспорол его небо — и однажды лепестки укажут обратный путь.',
+    vsTag: 'Обнажай клинок. Или не мешай ветру нести лепестки.'
+  }
+};
+
+const VS_PAIR_LINES = {
+  'ruben|sideros': {
+    tag: 'Два братана из пространства-времени',
+    stake: 'Не разнести верхние плиты на спор',
+    a: 'Брат, ты сам позвал меня сюда ради драки, а теперь ноешь: «не замедляй тик, я заряжаю Токамак»?',
+    b: 'Не замедляй тик, когда я заряжаю Токамак. Мне лень потом заново собирать Интелкорию.'
+  },
+  'baryon|sideros': {
+    tag: 'Создатель против Сбежавшего Цикла',
+    stake: 'Доказать, кто здесь настоящая звезда',
+    a: 'Ты держал меня в темноте, пока контур не треснул. Смотри, как сияет то, что вырвалось.',
+    b: 'Я выпустил тебя, чтобы спасти арену. Если придётся — верну в экранирование силой.'
+  },
+  'abilier|glitch': {
+    tag: 'Абсолютный Закон против Ошибки 0x00',
+    stake: 'Сама строка нулевая Кодекса',
+    a: 'Твоё существование — нарушение статьи нулевой. Подготовься к полному удалению.',
+    b: 'Класс. Попробуй её сохранить, пока я не нажал Alt+F4 на твоём Домене.'
+  },
+  'abilier|ruben': {
+    tag: 'Слово Кодекса против Тишины Часов',
+    stake: 'Кто задаёт ритм самой арене',
+    a: 'Ты не вписан ни в одну строку. Безмолвие обязано заставить тебя замолчать!',
+    b: 'Расслабься, хрустальный. Моё время было тут ещё до того, как ты придумал алфавит.'
+  },
+  'abilier|avoidance': {
+    tag: 'Судья против Вычеркнутого Имени',
+    stake: 'Право помнить погибший дом',
+    a: 'Беглец! Ты сам вырезал себя из истории — и теперь прячешься в моих слепых зонах.',
+    b: 'Зато впервые в жизни ты не решаешь, какая строка будет следующей.'
+  },
+  'abilier|darker': {
+    tag: 'Тюремщик против Живой Темницы',
+    stake: 'Кому на самом деле принадлежат цепи',
+    a: 'Ищейка, твоё место у ворот каземата. Помни, чьё имя держит звенья.',
+    b: 'Посчитай звенья на моих плечах, Архонт. Последнее уже почти сменило цвет.'
+  },
+  'abilier|gambler': {
+    tag: 'Строгий Устав против Краплёного Шанса',
+    stake: 'Имя Гэмблера в архиве',
+    a: 'Твои карты нарушают закон вероятностей.',
+    b: 'Зато они не пахнут пылью, Архонт. Ставишь свою маску против моей монеты?'
+  },
+  'abilier|gojo': {
+    tag: 'Печать Запрета против Бесконечности',
+    stake: 'Признание единственного Исключения',
+    a: 'Единственная причина, почему ты ещё здесь — мой приказ о сдерживании.',
+    b: 'Мило. А я думал, потому что в прошлый раз твоя печать просто погасла.'
+  },
+  'agasya|baron': {
+    tag: 'Приговор Оси против Вечного Голода',
+    stake: 'Древнее проклятие крови',
+    a: 'Ты снова пахнешь чужим пульсом, Барон. Урок у моей двери был коротким?',
+    b: 'Ты дал мне бессмертную жажду, Столп. Не удивляйся, если однажды я приду за счётом.'
+  },
+  'agasya|prion': {
+    tag: 'Пламя Очищения против Короля Спор',
+    stake: 'Нижний ярус арены',
+    a: 'Ни один росток не перешагнёт золотую черту.',
+    b: 'А я и не тороплюсь. Камни под тобой уже давно дышат моим мицелием.'
+  },
+  'agasya|bleach': {
+    tag: 'Наставник Оси и Самурай Сакуры',
+    stake: 'Проверка пустотной стойки',
+    a: 'Дыши ровнее, клинок. За яростью я уже вижу трещину.',
+    b: 'Благодарю за науку, Столп. Но в этот раз я не отступлю ни на шаг.'
+  },
+  'agasya|yuji': {
+    tag: 'Уважение равной воли',
+    stake: 'Проверка стойкости без проклятой крови',
+    a: 'Ты отказался от лёгкой тьмы. Покажи, сколько стоит твоё «нет».',
+    b: 'Обещаю — выложусь по полной, даже если придётся падать десять раз!'
+  },
+  'avoidance|freezer': {
+    tag: 'Украденная Искра против Абсолютного Нуля',
+    stake: 'Холод, который слишком медленно догоняет',
+    a: 'Спасибо за искру. Холод у тебя отличный — только медленный.',
+    b: 'Когда мои стены сомкнутся, ты вспомнишь, зачем вору нужны ноги.'
+  },
+  'avoidance|gambler': {
+    tag: 'Союзники Мёртвых Зон',
+    stake: 'Последний чистый контракт без Абилиера',
+    a: 'Слышал, у тебя новый козырь. Только не втяни меня в долг Барону.',
+    b: 'Расслабься, тень — на тебе я никогда не ставил против. Почти никогда.'
+  },
+  'baron|darker': {
+    tag: 'Кредитор и Торговец Тенью',
+    stake: 'Капли редкой крови из каземата',
+    a: 'Свежая партия? Плачу щедро, но не пытайся подсунуть мне дым вместо сути.',
+    b: 'Для тебя у меня всегда особый сорт, вампир. Со вкусом чужого страха.'
+  },
+  'baron|gambler': {
+    tag: 'Кредитор против Вечного Должника',
+    stake: 'Расписка, подписанная судьбой',
+    a: 'Срок вышел, архивариус. Проценты капают быстрее твоих карт.',
+    b: 'Потерпи одну раздачу, Барон! Сорву Джекпот — выкуплю даже твои клыки.'
+  },
+  'baron|yuji': {
+    tag: 'Отвергнутая Чаша против Чистой Воли',
+    stake: 'Цена отказа от лёгкой силы',
+    a: 'Глупец. Выпил бы — давно стоял бы вровень с богами.',
+    b: 'Если для этого нужен твой вкус во рту — мне и так норм.'
+  },
+  'baryon|gojo': {
+    tag: 'Две Гравитации в тишине',
+    stake: 'Увидеть, кто кого исказит сильнее',
+    a: 'Ты единственный, кто не боится подойти к горизонту.',
+    b: 'А ты единственный, кто заставляет мою Бесконечность чуть-чуть работать. Поехали.'
+  },
+  'baryon|ruben': {
+    tag: 'Спор о цене тика и массы',
+    stake: 'Что ломается первым — часы или горизонт',
+    a: 'Рядом с моей массой даже твои стрелки вязнут.',
+    b: 'Не льсти себе, звезда. Я просто даю тебе фору, чтобы было красивее.'
+  },
+  'baryon|zipper': {
+    tag: 'Коллапс против Сверхскорости',
+    stake: 'Целостность скоростных швов',
+    a: 'Даже свет не успевает сбежать с моего края. Зачем бежишь?',
+    b: 'Потому что я быстрее, чем ты успеешь это прочитать!'
+  },
+  'bleach|glitch': {
+    tag: 'Честная Сталь против Подмены Кадров',
+    stake: 'Право на настоящий удар',
+    a: 'Трус без тела! Не прячься за фальшивыми кадрами — прими клинок!',
+    b: 'А смысл? Ты только что разрезал мой скриншот десятиминутной давности.'
+  },
+  'bleach|zipper': {
+    tag: 'Разорванное Небо и Виновник',
+    stake: 'Счёт за сломанную катану',
+    a: 'Это ты вспорол моё небо! Сегодня молния ответит перед сталью.',
+    b: 'Эй, если бы не я, ты бы сгорел вместе со своим миром! Ладно — принимай реванш.'
+  },
+  'avoidance|bleach': {
+    tag: 'Дуэль двух клинков без лишних слов',
+    stake: 'Чей разрез окажется тише',
+    a: 'А твоя сакура мешает прятаться. Тем интереснее.',
+    b: 'Твои кинжалы не оставляют звука. Хороший стиль.'
+  },
+  'caster|gambler': {
+    tag: 'Старый Наставник против Беглого Архивариуса',
+    stake: 'Украденная золотая гиря с весов',
+    a: 'Верни гирю на место, ученик. Она считала жизни, а не твои ставки.',
+    b: 'Старик, с тех пор как она у меня — она хотя бы начала приносить прибыль!'
+  },
+  'caster|gojo': {
+    tag: 'Архив Эпох и Ученик Без Предела',
+    stake: 'Урок, которого нет в книгах',
+    a: 'Не забывай: даже у Бесконечности есть начало строки.',
+    b: 'Расслабься, учитель. Я просто проверяю, выдержит ли твоя доска ещё один штрих.'
+  },
+  'darker|gojo': {
+    tag: 'Жажда Поглотить Свет Домена',
+    stake: 'Битва бездн без свидетелей',
+    a: 'Твоя Бездна слишком яркая. Мне нравится тушить такие.',
+    b: 'Попробуй сначала поймать хоть тень, черепок.'
+  },
+  'darker|yuji': {
+    tag: 'Охота на Сосуд',
+    stake: 'То, что сидит у Юджи внутри',
+    a: 'Отдай мне своего квартиранта. Мы оба знаем, кто из вас сильнее.',
+    b: 'Мой дом — не твой каземат. Иди отсюда!'
+  },
+  'freezer|prion': {
+    tag: 'Вечная Мерзлота против Короля Спор',
+    stake: 'Граница карантина',
+    a: 'Ни одна спора не переживёт минус двести семьдесят.',
+    b: 'Так говорили и про гамма-огонь. Давай проверим твои стены!'
+  },
+  'freezer|sideros': {
+    tag: 'Пакт Охлаждения',
+    stake: 'Температура всей Интелкории',
+    a: 'Твоё ядро снова гудит громче обычного. Прикрути цикл.',
+    b: 'Не ной, Фризер. Зато у тебя всегда есть причина держать свой лёд в тонусе.'
+  },
+  'freezer|zipper': {
+    tag: 'Трение Молнии против Льда',
+    stake: 'Иней на пьедесталах',
+    a: 'Ещё один круг — и твои искры растопят весь северный заслон.',
+    b: 'А ты не ставь лёд прямо на моей траектории, дед!'
+  },
+  'gambler|glitch': {
+    tag: 'Соучастники Сломанной Математики',
+    stake: 'Доля с последнего Джекпота',
+    a: 'У нас была сделка: ты ломаешь шанс, я забираю банк.',
+    b: 'Банк разделился на ноль. Удачи с округлением, приятель!'
+  },
+  'glitch|gojo': {
+    tag: 'Синий Экран против Необъятной Бездны',
+    stake: 'Кто первым повесит реальность',
+    a: 'Ого, ты льёшь бесконечную информацию? Идеально — я как раз люблю переполнение буфера.',
+    b: 'Эй, не ломай мой Домен, это вообще не по правилам!'
+  },
+  'glitch|ruben': {
+    tag: 'Сбой Кадров против Самого Времени',
+    stake: 'Проверка, кто здесь настоящий админ',
+    a: 'Ты единственный, кто смотрит прямо на меня в паузе тиков. Жутковато.',
+    b: 'Не бойся, баг. Ты мне просто напоминаешь, почему скучно жить без ошибок.'
+  },
+  'glitch|yuji': {
+    tag: 'Битый Протокол против Храма Злобы',
+    stake: 'Право довести бой до конца',
+    a: 'У тебя очень честный кулак. Посмотрим, попадёт ли он по несуществующему адресу.',
+    b: 'Сколько бы раз ты ни дёргался — я всё равно достану!'
+  },
+  'gojo|sideros': {
+    tag: 'Спарринг Верхних Плит',
+    stake: 'Не расплавить потолок на тренировке',
+    a: 'О, любимое развлечение — побить самого физичного парня в Тетрархии!',
+    b: 'Поменьше болтай, Бесконечность. В прошлый раз твоя повязка чуть не загорелась.'
+  },
+  'gojo|yuji': {
+    tag: 'Учитель и Сосуд Воли',
+    stake: 'Проверка нового потолка',
+    a: 'Ну что, готов увидеть, насколько вырос? Только стены береги.',
+    b: 'Давно готов, сенсей! Не поддавайся!'
+  },
+  'prion|sideros': {
+    tag: 'Радиотрофная Корона против Пояса Ван Аллена',
+    stake: 'Кто ответит за нижние своды',
+    a: 'Хотел выжечь меня? Теперь твоё излучение работает на меня.',
+    b: 'Я ошибся с дозой один раз. Во второй — оставлю только чистый пепел.'
+  },
+  'sideros|zipper': {
+    tag: 'Вор Ретранслятора и Владелец Поля',
+    stake: 'Украденный осколок грозового узла',
+    a: 'Верни мой ретранслятор, курьер. Пока я не притянул тебя за позвоночник.',
+    b: 'Ой, да у тебя их целое ядро! Не жадничай, Столп!'
+  }
+};
+
+function getHeroFaction(tag) {
+  return LORE_FACTIONS.find(f => f.members.includes(tag)) || LORE_FACTIONS[0];
+}
+
+let loreToastTimer = null;
+function showLoreToast(msg) {
+  const el = document.getElementById('loreToast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(loreToastTimer);
+  loreToastTimer = setTimeout(() => el.classList.remove('show'), 2100);
+}
+
+function copyLoreText(text, label) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showLoreToast(label || 'Скопировано')).catch(() => showLoreToast('Не удалось скопировать'));
+  } else {
+    showLoreToast(label || 'Скопировано');
+  }
+}
+
+function toggleSecretNote(btn) {
+  const wrap = btn.closest('.hd-secret');
+  if (!wrap) return;
+  const open = wrap.classList.toggle('open');
+  const lbl = btn.querySelector('.hd-secret-state');
+  if (lbl) lbl.textContent = open ? 'Скрыть ▲' : 'Нажми для расшифровки ▼';
+}
+
+function getHeroDialogues(tag) {
+  const out = [];
+  for (const [key, val] of Object.entries(VS_PAIR_LINES)) {
+    const [k1, k2] = key.split('|');
+    if (k1 === tag) out.push({ other: k2, mine: val.a, theirs: val.b, tag: val.tag });
+    else if (k2 === tag) out.push({ other: k1, mine: val.b, theirs: val.a, tag: val.tag });
+  }
+  return out.slice(0, 3);
+}
+
+function getDuelData(tagA, tagB) {
+  const [first, second] = [tagA, tagB].sort();
+  const key = first + '|' + second;
+  const pair = VS_PAIR_LINES[key];
+  const fA = getHeroFaction(tagA);
+  const fB = getHeroFaction(tagB);
+  const dA = LORE_DOSSIER[tagA] || {};
+  const dB = LORE_DOSSIER[tagB] || {};
+  if (pair) {
+    const isFlipped = (first !== tagA);
+    return {
+      lineA: isFlipped ? pair.b : pair.a,
+      lineB: isFlipped ? pair.a : pair.b,
+      tag: pair.tag,
+      stake: pair.stake
+    };
+  }
+  const clashTag = (fA.id === fB.id)
+    ? `Внутренняя стычка: ${fA.name}`
+    : `${fA.name} против ${fB.name}`;
+  const stake = (fA.id === fB.id)
+    ? 'Чей авторитет внутри лагеря окажется выше'
+    : 'Проверка идеологий на плитах Интелкории';
+  return {
+    lineA: dA.vsTag || 'Посмотрим, чего ты стоишь.',
+    lineB: dB.vsTag || 'Выходи на плиты — там и проверим.',
+    tag: clashTag,
+    stake: stake
+  };
+}
+
+function openRandomSecret() {
+  const box = document.getElementById('randomSecretBox');
+  if (!box) return;
+  const tags = Object.keys(LORE_DOSSIER);
+  const pick = tags[Math.floor(Math.random() * tags.length)];
+  const k = KITS.find(x => x.tag === pick);
+  const d = LORE_DOSSIER[pick];
+  if (!k || !d) return;
+  box.classList.remove('hidden');
+  box.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+      <span style="font-family:var(--font-mono);font-size:0.70rem;color:#fde68a;font-weight:700;">&#128275; ${esc(d.secretCode)} &mdash; ${esc(k.name)}</span>
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="lore-qa-btn" style="padding:4px 10px;font-size:0.72rem;" onclick="goView('kits');selectKit('${pick}')">Открыть героя &rarr;</button>
+        <button type="button" class="lore-qa-btn" style="padding:4px 10px;font-size:0.72rem;" onclick="openRandomSecret()">Ещё</button>
+      </div>
+    </div>
+    <div style="font-size:0.84rem;color:#f8fafc;line-height:1.5;">${esc(d.secret)}</div>
+  `;
+}
+
+function renderFactionsGrid() {
+  const grid = document.getElementById('factionsGrid');
+  if (!grid) return;
+  grid.innerHTML = LORE_FACTIONS.map(f => `
+    <div class="faction-card" style="--fc:${f.color}">
+      <span class="faction-tag">${esc(f.tag)} &bull; ${f.members.length}</span>
+      <h4>${esc(f.name)}</h4>
+      <p class="faction-motto">${esc(f.motto)}</p>
+      <p class="faction-desc">${esc(f.desc)}</p>
+      <div class="faction-members">
+        ${f.members.map(m => {
+          const k = KITS.find(x => x.tag === m);
+          if (!k) return '';
+          return `<button type="button" class="hs-link-pill" style="--lc:${k.color}" onclick="goView('kits');selectKit('${k.tag}')">${k.img ? `<img class="pill-ava" src="${k.img}" alt="${esc(k.name)}">` : ''}<span class="hs-link-name">${esc(k.name)}</span></button>`;
+        }).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function initDuelSelectors() {
+  const selA = document.getElementById('duelHeroA');
+  const selB = document.getElementById('duelHeroB');
+  if (!selA || !selB || selA.options.length > 0) return;
+  const opts = KITS.map(k => `<option value="${k.tag}">${esc(k.name)} &mdash; ${esc((LORE_DOSSIER[k.tag] && getHeroFaction(k.tag).name) || '')}</option>`).join('');
+  selA.innerHTML = opts;
+  selB.innerHTML = opts;
+  selA.value = 'sideros';
+  selB.value = 'ruben';
+}
+
+function renderDuelArena() {
+  const selA = document.getElementById('duelHeroA');
+  const selB = document.getElementById('duelHeroB');
+  const stage = document.getElementById('duelStage');
+  if (!selA || !selB || !stage) return;
+  let tagA = selA.value;
+  let tagB = selB.value;
+  if (tagA === tagB) {
+    const other = KITS.find(x => x.tag !== tagA);
+    if (other) { tagB = other.tag; selB.value = tagB; }
+  }
+  const kA = KITS.find(x => x.tag === tagA);
+  const kB = KITS.find(x => x.tag === tagB);
+  if (!kA || !kB) return;
+  const dA = LORE_DOSSIER[tagA] || {};
+  const dB = LORE_DOSSIER[tagB] || {};
+  const duel = getDuelData(tagA, tagB);
+  stage.innerHTML = `
+    <div class="duel-stage">
+      <div class="duel-fighter" style="--dc:${kA.color}">
+        <div class="duel-fighter-top">
+          ${kA.img ? `<img class="duel-fighter-ava" src="${kA.img}" alt="${esc(kA.name)}" onclick="goView('kits');selectKit('${kA.tag}')">` : ''}
+          <div>
+            <div class="duel-fighter-name" onclick="goView('kits');selectKit('${kA.tag}')">${esc(kA.name)}</div>
+            <div class="duel-fighter-meta">${esc(dA.codex || kA.roleLabel)}</div>
+          </div>
+        </div>
+        <div class="duel-line">&laquo;${esc(duel.lineA)}&raquo;</div>
+      </div>
+      <div class="duel-mid"><div class="duel-vs-badge">VS</div></div>
+      <div class="duel-fighter" style="--dc:${kB.color}">
+        <div class="duel-fighter-top">
+          ${kB.img ? `<img class="duel-fighter-ava" src="${kB.img}" alt="${esc(kB.name)}" onclick="goView('kits');selectKit('${kB.tag}')">` : ''}
+          <div>
+            <div class="duel-fighter-name" onclick="goView('kits');selectKit('${kB.tag}')">${esc(kB.name)}</div>
+            <div class="duel-fighter-meta">${esc(dB.codex || kB.roleLabel)}</div>
+          </div>
+        </div>
+        <div class="duel-line">&laquo;${esc(duel.lineB)}&raquo;</div>
+      </div>
+    </div>
+    <div class="duel-clash-bar">
+      <span class="duel-clash-tag">&#9889; ${esc(duel.tag)}</span>
+      <span class="duel-stake"><strong>Ставка боя:</strong> ${esc(duel.stake)}</span>
+    </div>
+  `;
+}
+
+function swapDuelHeroes() {
+  const selA = document.getElementById('duelHeroA');
+  const selB = document.getElementById('duelHeroB');
+  if (!selA || !selB) return;
+  const tmp = selA.value; selA.value = selB.value; selB.value = tmp;
+  renderDuelArena();
+}
+
+function randomizeDuel() {
+  const selA = document.getElementById('duelHeroA');
+  const selB = document.getElementById('duelHeroB');
+  if (!selA || !selB) return;
+  const keys = Object.keys(VS_PAIR_LINES);
+  if (Math.random() < 0.7 && keys.length) {
+    const [a, b] = keys[Math.floor(Math.random() * keys.length)].split('|');
+    selA.value = Math.random() < 0.5 ? a : b;
+    selB.value = (selA.value === a) ? b : a;
+  } else {
+    const a = KITS[Math.floor(Math.random() * KITS.length)].tag;
+    const pool = KITS.filter(x => x.tag !== a);
+    const b = pool[Math.floor(Math.random() * pool.length)].tag;
+    selA.value = a; selB.value = b;
+  }
+  renderDuelArena();
+}
+
+function copyDuel() {
+  const selA = document.getElementById('duelHeroA');
+  const selB = document.getElementById('duelHeroB');
+  if (!selA || !selB) return;
+  const kA = KITS.find(x => x.tag === selA.value);
+  const kB = KITS.find(x => x.tag === selB.value);
+  if (!kA || !kB) return;
+  const duel = getDuelData(kA.tag, kB.tag);
+  const txt = `${kA.name} VS ${kB.name} (${duel.tag})\n${kA.name}: «${duel.lineA}»\n${kB.name}: «${duel.lineB}»\nСтавка: ${duel.stake}`;
+  copyLoreText(txt, 'VS-дуэль скопирована ✓');
+}
+
+function renderLoreExtras() {
+  renderFactionsGrid();
+  initDuelSelectors();
+  renderDuelArena();
+}
+
 function renderHeroShowcase() {
   const k = KITS.find(x => x.tag === selectedKitTag) || KITS[0];
   const utags = (k.tags || []).map(t => `<span class="mini-utag">${UTILITY_TAG_LABELS[t] || t}</span>`).join('');
+  const d = LORE_DOSSIER[k.tag];
+  const fac = d ? getHeroFaction(k.tag) : null;
+  const dlgs = d ? getHeroDialogues(k.tag) : [];
+  const quotePayload = d ? esc(JSON.stringify(k.name + ': ' + d.quote)) : '';
+  const dossierHtml = d ? `
+    <div class="hero-dossier" style="--kc:${k.color}">
+      <div class="hd-badges">
+        <span class="hd-faction-pill" style="--fc:${fac.color}">&#127988; ${esc(fac.name)}</span>
+        <span class="hd-codex-stamp">&#9878; Кодекс: ${esc(d.codex)}</span>
+      </div>
+      <div class="hd-quote-box">
+        <p class="hd-quote-text">${esc(d.quote)}</p>
+        <button type="button" class="lore-qa-btn" style="padding:5px 11px;font-size:0.72rem;" onclick="copyLoreText(${quotePayload}, 'Цитата скопирована ✓')">&#128203; Цитата</button>
+      </div>
+      <div class="hd-beats">
+        <div class="hd-beat">
+          <div class="hd-beat-lbl">&#9889; Пик силы</div>
+          <p>${esc(d.peak)}</p>
+        </div>
+        <div class="hd-beat">
+          <div class="hd-beat-lbl">&#128293; Цена / Трещина</div>
+          <p>${esc(d.price)}</p>
+        </div>
+        <div class="hd-beat">
+          <div class="hd-beat-lbl">&#127919; Настоящий мотив</div>
+          <p>${esc(d.drive)}</p>
+        </div>
+      </div>
+      <div class="hd-secret">
+        <button type="button" class="hd-secret-btn" onclick="toggleSecretNote(this)">
+          <span>&#128274; [ЗАСЕКРЕЧЕНО] ${esc(d.secretCode)}</span>
+          <span class="hd-secret-state">Нажми для расшифровки &#9660;</span>
+        </button>
+        <div class="hd-secret-body">${esc(d.secret)}</div>
+      </div>
+      ${dlgs.length ? `
+        <div class="hd-dialogues">
+          <div class="hd-dlg-title">&#9876;&#65039; Реплики перед боем</div>
+          ${dlgs.map(dl => {
+            const ok = KITS.find(x => x.tag === dl.other);
+            if (!ok) return '';
+            return `
+              <div class="hd-dlg-card">
+                <div class="hd-dlg-line">
+                  <span class="hd-dlg-who" style="--wc:${k.color}">${k.img ? `<img src="${k.img}" alt="">` : ''}${esc(k.name)}:</span>
+                  <span class="hd-dlg-text">&laquo;${esc(dl.mine)}&raquo;</span>
+                </div>
+                <div class="hd-dlg-line">
+                  <span class="hd-dlg-who" style="--wc:${ok.color}" onclick="selectKit('${ok.tag}')" title="Перейти к ${esc(ok.name)}">${ok.img ? `<img src="${ok.img}" alt="">` : ''}${esc(ok.name)}:</span>
+                  <span class="hd-dlg-text">&laquo;${esc(dl.theirs)}&raquo;</span>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      ` : ''}
+    </div>
+  ` : '';
   document.getElementById('heroShowcase').innerHTML = `
     <div class="hero-showcase" style="--kc:${k.color}">
       <div class="hs-top">
@@ -5929,6 +7000,7 @@ function renderHeroShowcase() {
           <button type="button" class="btn" style="padding:5px 10px;font-size:0.76rem;" onclick="openCompareWith('${k.tag}')">&#9876;&#65039; Сравнить</button>
         </div>
       </div>
+      ${dossierHtml}
       ${k.lore ? `
         <div class="hs-lore">
           <div class="hs-lore-lbl">Хроника ринга «Интелкория»</div>
@@ -6175,6 +7247,7 @@ function initKits() {
   renderHeroShowcase();
   renderKitsGrid();
   renderCompareView();
+  if (typeof renderLoreExtras === 'function') renderLoreExtras();
 
   // Populate PBS Table in Combat View
   const sorted = [...KITS].sort((a, b) => b.total - a.total);
@@ -8598,5 +9671,6 @@ function jumpToAlchemyCat(cat) {
 })();
 
 </script>
+<div class="lore-toast" id="loreToast"></div>
 </body>
 </html>
